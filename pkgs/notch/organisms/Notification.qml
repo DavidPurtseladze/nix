@@ -87,8 +87,10 @@ Item {
 
             NotificationRow {
                 required property var modelData
+                required property int index
                 width: stack.width
                 notification: modelData
+                last: index === notif.shown.length - 1 && notif.hidden === 0
             }
         }
     }

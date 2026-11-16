@@ -8,6 +8,7 @@ Item {
     id: row
 
     property var notification: null
+    property bool last: false
 
     readonly property var actions: notification && notification.actions
         ? notification.actions
@@ -125,5 +126,6 @@ Item {
         width: parent.width - 36
         height: 1
         color: Qt.rgba(1, 1, 1, 0.05)
+        visible: !row.last
     }
 }

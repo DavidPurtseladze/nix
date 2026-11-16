@@ -60,6 +60,15 @@ Singleton {
         return false;
     }
 
+    function dismissNewest() {
+        if (recent.length === 0)
+            return;
+        const n = recent[0];
+        if (latest === n)
+            latest = null;
+        n.dismiss();
+    }
+
     function dismissAll() {
         const all = list.slice();
         for (let i = 0; i < all.length; i++)

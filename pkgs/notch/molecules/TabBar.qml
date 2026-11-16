@@ -21,6 +21,7 @@ Item {
 
             Rectangle {
                 required property var modelData
+                required property int index
 
                 readonly property bool selected: modelData.value === bar.current
 
@@ -49,6 +50,21 @@ Item {
                     Behavior on color {
                         ColorAnimation { duration: 110 }
                     }
+                }
+
+                Text {
+                    anchors.right: parent.right
+                    anchors.rightMargin: 6
+                    anchors.top: parent.top
+                    anchors.topMargin: 3
+                    visible: index < 9
+
+                    text: index + 1
+                    color: selected ? Theme.accent : Theme.textDim
+                    opacity: 0.7
+                    font.family: Theme.fontMono
+                    font.pixelSize: 7
+                    font.weight: Font.Bold
                 }
 
                 HoverHandler {

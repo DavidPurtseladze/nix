@@ -141,6 +141,65 @@ ShellRoot {
         onPressed: Shell.back()
     }
 
+    readonly property bool notifying: Shell.notchState === "notification"
+
+    onNotifyingChanged: Quickshell.execDetached(["hyprctl", "eval", root.notifying
+        ? 'hl.bind("CONTROL + C", hl.dsp.global("notch:delete"))'
+        : 'hl.unbind("CONTROL + C")'])
+
+    GlobalShortcut {
+        appid: "notch"
+        name: "delete"
+        onPressed: {
+            const last = Notifications.count <= 1;
+            Notifications.dismissNewest();
+            if (last)
+                Shell.wantsNotification = false;
+        }
+    }
+
+    readonly property int tabKeys: Math.min(Shell.tabs.length, 9)
+
+    function tabBinds(on) {
+        const keys = ["CONTROL + Tab", "CONTROL + SHIFT + Tab"];
+        const names = ["tabnext", "tabprev"];
+        for (let i = 1; i <= root.tabKeys; i++) {
+            keys.push("ALT + " + i);
+            names.push("tab" + i);
+        }
+        return keys.map((k, i) => on
+            ? 'hl.bind("' + k + '", hl.dsp.global("notch:' + names[i] + '"))'
+            : 'hl.unbind("' + k + '")').join(" ");
+    }
+
+    readonly property bool tabbing: Shell.settingsOpen
+
+    onTabbingChanged: Quickshell.execDetached(["hyprctl", "eval", root.tabBinds(root.tabbing)])
+
+    GlobalShortcut {
+        appid: "notch"
+        name: "tabnext"
+        onPressed: Shell.cycleTab(1)
+    }
+
+    GlobalShortcut {
+        appid: "notch"
+        name: "tabprev"
+        onPressed: Shell.cycleTab(-1)
+    }
+
+    Variants {
+        model: Array.from({ length: root.tabKeys }, (_, i) => i)
+
+        GlobalShortcut {
+            required property int modelData
+
+            appid: "notch"
+            name: "tab" + (modelData + 1)
+            onPressed: Shell.pickTab(modelData)
+        }
+    }
+
     GlobalShortcut {
         appid: "notch"
         name: "settings"
@@ -149,5 +208,6 @@ ShellRoot {
 
     // Never leave Escape hijacked if the shell goes away.
     Component.onDestruction: Quickshell.execDetached(
-        ["hyprctl", "eval", 'hl.unbind("Escape")'])
+        ["hyprctl", "eval", 'hl.unbind("Escape") hl.unbind("CONTROL + C") '
+            + root.tabBinds(false)])
 }

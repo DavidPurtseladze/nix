@@ -49,12 +49,7 @@ Item {
 
         current: Shell.settingsTab
 
-        tabs: [
-            { text: "Control",       icon: "󰕮", value: "control" },
-            { text: "Audio",         icon: "󰓃", value: "audio" },
-            { text: "Notifications", icon: "󰂚", value: "alerts" },
-            { text: "Images",        icon: "󰋩", value: "images" }
-        ]
+        tabs: Shell.tabs
 
         onPicked: v => Shell.settingsTab = v
     }

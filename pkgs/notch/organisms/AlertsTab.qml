@@ -56,9 +56,11 @@ Column {
 
         NotificationRow {
             required property var modelData
+            required property int index
 
             width: tab.width
             notification: modelData
+            last: index === Notifications.recent.length - 1
         }
     }
 
