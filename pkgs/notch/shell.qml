@@ -30,6 +30,8 @@ ShellRoot {
                 Shell.settingsOpen = true;
             else if (name === "sound")
                 Shell.open("audio");
+            else if (name === "images")
+                Shell.open("images");
             else if (name === "wifi" || name === "bluetooth"
                     || name === "output" || name === "input") {
                 Shell.settingsOpen = true;
@@ -74,6 +76,10 @@ ShellRoot {
 
         function notifications(): void {
             Shell.open("alerts");
+        }
+
+        function images(): void {
+            Shell.open("images");
         }
 
         function output(): void {

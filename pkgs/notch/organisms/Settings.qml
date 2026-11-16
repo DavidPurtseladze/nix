@@ -26,6 +26,8 @@ Item {
             return audioTab;
         if (Shell.settingsTab === "alerts")
             return alertsTab;
+        if (Shell.settingsTab === "images")
+            return imagesTab;
         return controlTab;
     }
 
@@ -50,7 +52,8 @@ Item {
         tabs: [
             { text: "Control",       icon: "󰕮", value: "control" },
             { text: "Audio",         icon: "󰓃", value: "audio" },
-            { text: "Notifications", icon: "󰂚", value: "alerts" }
+            { text: "Notifications", icon: "󰂚", value: "alerts" },
+            { text: "Images",        icon: "󰋩", value: "images" }
         ]
 
         onPicked: v => Shell.settingsTab = v
@@ -91,6 +94,14 @@ Item {
 
         AlertsTab {
             id: alertsTab
+
+            x: Theme.panelPad
+            width: settings.width - 2 * Theme.panelPad
+            visible: settings.page === this
+        }
+
+        ImagesTab {
+            id: imagesTab
 
             x: Theme.panelPad
             width: settings.width - 2 * Theme.panelPad

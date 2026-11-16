@@ -9,3 +9,4 @@ singleton Sound 1.0 Sound.qml
 singleton Airplane 1.0 Airplane.qml
 singleton Media 1.0 Media.qml
 singleton Capture 1.0 Capture.qml
+singleton Recent 1.0 Recent.qml
