@@ -15,6 +15,7 @@
     ../common/modules/programs/desktop.nix
     ../common/modules/programs/general.nix
     ../common/modules/programs/qylock.nix
+    ../common/modules/programs/pritunl.nix
     ../common/modules/system/vpn-work.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.qylock.nixosModules.default

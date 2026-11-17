@@ -14,6 +14,7 @@ in {
 
         home.packages = with pkgs; [
             nerd-fonts.fira-code
+            adwaita-fonts
         ];
     };
 }
