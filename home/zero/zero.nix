@@ -52,7 +52,7 @@
             fonts.enable = true;
             awww = {
                 enable = true;
-                defaultWallpaper = ../../config/assets/wallpapers/purple-tree.jpg;
+                defaultWallpaper = ../../config/assets/wallpapers/campfire-milky-way-forest.jpg;
             };
             wlogout.enable = true;
             hypridle.enable = true;
@@ -75,7 +75,7 @@
             slack.enable = true;
             obsidian.enable = true;
             gdrive.enable = false;
-            brave.enable = false;
+            brave.enable = true;
             discord.enable = true;
             hydralauncher.enable = true;
             stremio.enable = true;

@@ -41,7 +41,7 @@
             fonts.enable = true;
             awww = {
                 enable = true;
-                defaultWallpaper = ../../config/assets/wallpapers/purple-tree.jpg;
+                defaultWallpaper = ../../config/assets/wallpapers/campfire-milky-way-forest.jpg;
             };
             wlogout.enable = true;
             launcher.enable = true;
