@@ -15,4 +15,6 @@ rec {
   notch = pkgs.callPackage ./notch {};
 
   launcher = pkgs.callPackage ./launcher {inherit theme-switcher;};
+
+  lightpanda = pkgs.callPackage ./lightpanda {};
 }

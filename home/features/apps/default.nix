@@ -1,5 +1,7 @@
 {
   inputs,
+  lib,
+  pkgs,
   ...
 }: {
   imports = [
@@ -14,5 +16,6 @@
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
+    package = lib.mkForce inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta;
   };
 }

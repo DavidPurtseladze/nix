@@ -1,5 +1,5 @@
 local home = os.getenv("HOME")
-local wallpaper = home .. "/.config/assets/wallpapers/purple-tree.jpg"
+local wallpaper = home .. "/.config/assets/wallpapers/campfire-milky-way-forest.jpg"
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("awww-daemon")
