@@ -10,8 +10,6 @@ rec {
 
   wallpaper-ui = pkgs.callPackage ./wallpaper-ui {};
 
-  theme-ui = pkgs.callPackage ./theme-ui {};
-
   notch = pkgs.callPackage ./notch {};
 
   launcher = pkgs.callPackage ./launcher {inherit theme-switcher;};
