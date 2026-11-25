@@ -5,3 +5,4 @@ singleton Themes 1.0 Themes.qml
 singleton Strings 1.0 Strings.qml
 Searcher 1.0 Searcher.qml
 singleton Clipboard 1.0 Clipboard.qml
+singleton Running 1.0 Running.qml

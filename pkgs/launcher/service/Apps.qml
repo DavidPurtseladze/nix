@@ -41,6 +41,9 @@ Searcher {
         frequencies = freq;
         store.setText(JSON.stringify(freq));
 
+        if (Running.raise(entry))
+            return;
+
         if (entry.runInTerminal)
             Quickshell.execDetached({
                 command: [...Config.terminal, "-e", ...entry.command],

@@ -6,10 +6,11 @@
   cliphist,
   theme-switcher,
   wl-clipboard,
+  hyprland,
 }:
 writeShellApplication {
   name = "launcher";
-  runtimeInputs = [quickshell libqalculate wl-clipboard cliphist theme-switcher];
+  runtimeInputs = [quickshell libqalculate wl-clipboard cliphist theme-switcher hyprland];
   text = ''
     export LAUNCHER_ICON_FONT="${material-symbols}/share/fonts/truetype/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf"
     config=${./.}
