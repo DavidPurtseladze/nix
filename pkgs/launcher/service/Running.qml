@@ -63,6 +63,24 @@ Singleton {
         }) ?? null;
     }
 
+    property var pendingKeys: null
+    property int pendingTries: 0
+
+    function focusWindow(win: var): void {
+        const sel = `address:0x${win.address}`;
+        Quickshell.execDetached(["hyprctl", "eval", `local a = "${sel}"
+local w = hl.get_window(a)
+if not w then return end
+hl.dispatch(hl.dsp.focus({window = a}))
+local m = w.monitor
+if w.floating and m then
+    local mw, mh = m.width / m.scale, m.height / m.scale
+    if w.at.x < m.x or w.at.y < m.y or w.at.x + w.size.x > m.x + mw or w.at.y + w.size.y > m.y + mh then
+        hl.dispatch(hl.dsp.window.center({window = a}))
+    end
+end`]);
+    }
+
     function raise(entry: DesktopEntry): bool {
         if (alwaysNew(entry))
             return false;
@@ -71,7 +89,7 @@ Singleton {
 
         const win = findWindow(keys);
         if (win) {
-            Quickshell.execDetached(["hyprctl", "eval", `hl.dispatch(hl.dsp.focus({window="address:0x${win.address}"}))`]);
+            focusWindow(win);
             return true;
         }
 
@@ -82,10 +100,29 @@ Singleton {
                 show.triggered();
             else
                 item.activate();
+            pendingKeys = keys;
+            pendingTries = 0;
+            followUp.restart();
             return true;
         }
 
         return false;
+    }
+
+    Timer {
+        id: followUp
+
+        interval: 150
+        repeat: true
+        onTriggered: {
+            const win = root.findWindow(root.pendingKeys ?? []);
+            if (win)
+                root.focusWindow(win);
+            if (win || ++root.pendingTries >= 20) {
+                root.pendingKeys = null;
+                stop();
+            }
+        }
     }
 
     Instantiator {
