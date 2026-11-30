@@ -12,8 +12,25 @@ in {
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
       imv
-      mpv
     ];
+
+    programs.mpv = {
+      enable = true;
+      scripts = with pkgs.mpvScripts; [
+        uosc
+        thumbfast
+        autoload
+      ];
+      config = {
+        osc = "no";
+        osd-bar = "no";
+        border = "no";
+        save-position-on-quit = "yes";
+        watch-later-options-remove = "pause";
+        keep-open = "yes";
+        hwdec = "auto-safe";
+      };
+    };
 
     xdg.mimeApps.defaultApplications = {
       "image/png" = "imv.desktop";
