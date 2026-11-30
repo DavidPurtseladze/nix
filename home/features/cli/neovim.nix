@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 with lib; let
@@ -36,28 +35,22 @@ with lib; let
     paths = [treesitter] ++ treesitter.dependencies;
   };
 in {
-  imports = [
-    inputs.nixvim.homeModules.nixvim
-    ./lib/neovim/plugins
-  ];
-
-  options.features.cli.neovim.enable = mkEnableOption "Neovim (nixvim)";
+  options.features.cli.neovim.enable = mkEnableOption "Neovim";
 
   config = mkIf cfg.enable {
     xdg.dataFile."nvim-nix/nvim-treesitter".source = treesitterBundle;
 
     home.packages = [pkgs.stylua pkgs.codeium];
 
-    programs.nixvim = {
+    programs.neovim = {
       enable = true;
       viAlias = true;
       vimAlias = true;
       defaultEditor = true;
-
-      # NOTE: Reuse already configured pkgs, to allow unfree software
-      nixpkgs.pkgs = pkgs;
-
-      globals.mapleader = " ";
+      sideloadInitLua = true;
+      withRuby = false;
+      withPython3 = false;
+      withNodeJs = false;
     };
   };
 }

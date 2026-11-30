@@ -15,9 +15,9 @@ return {
             filetypes = { "php", "blade" },
         })
 
-        vim.lsp.config("zls", {
-            cmd = { vim.fn.expand("~/Documents/Projects/OpenSource/zls/zig-out/bin/zls") },
-        })
+        -- vim.lsp.config("zls", {
+        --     cmd = { vim.fn.expand("~/Documents/Projects/OpenSource/zls/zig-out/bin/zls") },
+        -- })
 
         vim.lsp.enable({
             "html",
