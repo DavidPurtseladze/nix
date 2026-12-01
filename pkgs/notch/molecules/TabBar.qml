@@ -30,7 +30,7 @@ Item {
                 radius: 13
 
                 color: selected
-                    ? Qt.rgba(1, 1, 1, 0.12)
+                    ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.12)
                     : (pointer.hovered ? Theme.surface : "transparent")
 
                 Behavior on color {

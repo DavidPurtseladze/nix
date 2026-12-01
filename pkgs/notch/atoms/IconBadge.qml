@@ -12,7 +12,7 @@ Rectangle {
     height: diameter
     radius: diameter / 2
 
-    color: on ? Theme.accent : Qt.rgba(1, 1, 1, 0.10)
+    color: on ? Theme.accent : Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.05)
 
     Behavior on color {
         ColorAnimation { duration: 140 }

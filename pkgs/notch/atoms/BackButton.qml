@@ -9,7 +9,7 @@ Rectangle {
     width: 24
     height: 24
     radius: 12
-    color: pointer.hovered ? Qt.rgba(1, 1, 1, 0.14) : "transparent"
+    color: pointer.hovered ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.14) : "transparent"
 
     Behavior on color {
         ColorAnimation { duration: 110 }

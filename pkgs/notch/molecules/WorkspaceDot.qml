@@ -32,7 +32,7 @@ Item {
         radius: height / 2
 
         color: cell.current ? Theme.accent
-            : Qt.rgba(1, 1, 1, cell.occupied ? 0.55 : 0.18)
+            : Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, cell.occupied ? 0.55 : 0.18)
 
         scale: pointer.hovered && !cell.current ? 1.3 : 1
 

@@ -96,7 +96,7 @@ Item {
                         return "Wrong password — try again";
                     return "This network is password protected";
                 }
-                color: sheet.failed ? "#e0796f" : Theme.textDim
+                color: sheet.failed ? Theme.danger : Theme.textDim
                 font.family: Theme.font
                 font.pixelSize: 10
             }
@@ -111,7 +111,7 @@ Item {
             border.width: 1
             border.color: sheet.failed
                 ? Qt.rgba(0.88, 0.47, 0.44, 0.55)
-                : (psk.activeFocus ? Qt.rgba(1, 1, 1, 0.18) : "transparent")
+                : (psk.activeFocus ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.18) : "transparent")
 
             Behavior on border.color {
                 ColorAnimation { duration: 140 }

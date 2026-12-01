@@ -23,7 +23,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: pointer.hovered ? Qt.rgba(1, 1, 1, 0.05) : "transparent"
+        color: pointer.hovered ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.05) : "transparent"
 
         Behavior on color {
             ColorAnimation { duration: 110 }
@@ -125,7 +125,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         width: parent.width - 36
         height: 1
-        color: Qt.rgba(1, 1, 1, 0.05)
+        color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.05)
         visible: !row.last
     }
 }

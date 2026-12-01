@@ -1,17 +1,23 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 Singleton {
-    readonly property color background: "#000000"
-    readonly property color text: "#ffffff"
-    readonly property color textDim: "#8d9a9b"
-    readonly property color accent: "#6fbfb8"
+    id: root
 
-    readonly property color surface: Qt.rgba(1, 1, 1, 0.05)
-    readonly property color surfaceHover: Qt.rgba(1, 1, 1, 0.09)
-    readonly property color line: Qt.rgba(1, 1, 1, 0.08)
-    readonly property color track: Qt.rgba(1, 1, 1, 0.2)
+    property var palette: ({})
+
+    readonly property color background: palette.base00 ?? "#000000"
+    readonly property color text: palette.base05 ?? "#ffffff"
+    readonly property color textDim: palette.base04 ?? "#8d9a9b"
+    readonly property color accent: palette.base0D ?? "#6fbfb8"
+    readonly property color danger: palette.base08 ?? "#e06c75"
+
+    readonly property color surface: Qt.rgba(text.r, text.g, text.b, 0.05)
+    readonly property color surfaceHover: Qt.rgba(text.r, text.g, text.b, 0.09)
+    readonly property color line: Qt.rgba(text.r, text.g, text.b, 0.08)
+    readonly property color track: Qt.rgba(text.r, text.g, text.b, 0.2)
 
     readonly property real scale: 1.25
 
@@ -28,4 +34,17 @@ Singleton {
 
     readonly property string font: "FiraCode Nerd Font"
     readonly property string fontMono: "FiraCode Nerd Font Mono"
+
+    FileView {
+        id: file
+
+        path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/theme/palette.json"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                root.palette = JSON.parse(text());
+            } catch (e) {}
+        }
+    }
 }

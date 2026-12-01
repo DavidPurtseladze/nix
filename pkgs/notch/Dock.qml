@@ -31,21 +31,9 @@ PanelWindow {
     WlrLayershell.namespace: "dock"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-    readonly property bool focused: Hyprland.focusedMonitor
-        && Hyprland.focusedMonitor.name === win.screen.name
+    readonly property bool showing: win.open || pointer.hovered
 
-    readonly property bool showing: win.focused && (win.open || pointer.hovered)
-
-    readonly property var workspaces: {
-        const ids = {};
-        const list = Hyprland.workspaces.values;
-        for (let i = 0; i < list.length; i++)
-            if (list[i].id > 0)
-                ids[list[i].id] = true;
-        if (Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.id > 0)
-            ids[Hyprland.focusedWorkspace.id] = true;
-        return Object.keys(ids).map(Number).sort((a, b) => a - b);
-    }
+    readonly property var workspaces: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
     mask: Region {
         item: box
@@ -221,7 +209,7 @@ PanelWindow {
 
                         InkText {
                             text: Power.percent + "%"
-                            color: battery.low ? "#e06c75" : Theme.text
+                            color: battery.low ? Theme.danger : Theme.text
                             font.family: Theme.fontMono
                             font.pixelSize: 11
                             font.weight: Font.Bold
@@ -229,7 +217,7 @@ PanelWindow {
 
                         InkText {
                             text: Power.icon
-                            color: battery.low ? "#e06c75" : Power.charging ? Theme.accent : Theme.textDim
+                            color: battery.low ? Theme.danger : Power.charging ? Theme.accent : Theme.textDim
                             font.family: Theme.fontMono
                             font.pixelSize: 13
                         }

@@ -19,7 +19,7 @@ Rectangle {
         width: 40
         height: 40
         radius: 8
-        color: Qt.rgba(1, 1, 1, 0.08)
+        color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.08)
         clip: true
 
         Image {

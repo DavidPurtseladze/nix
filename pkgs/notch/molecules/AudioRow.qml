@@ -27,7 +27,7 @@ Item {
         anchors.margins: 1
         radius: 9
         color: row.active
-            ? Qt.rgba(1, 1, 1, 0.07)
+            ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.07)
             : (pointer.hovered ? Theme.surface : "transparent")
 
         Behavior on color {

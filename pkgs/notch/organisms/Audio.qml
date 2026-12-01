@@ -70,7 +70,7 @@ Item {
             width: parent.width - 14 - 9 - 9 - 26
             height: 4
             radius: 2
-            color: Qt.rgba(1, 1, 1, 0.2)
+            color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.2)
 
             Rectangle {
                 property real level: audio.muted ? 0 : audio.volume

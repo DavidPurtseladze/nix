@@ -14,7 +14,7 @@ Rectangle {
     radius: 9
     color: primary
         ? Theme.text
-        : (pointer.hovered ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.09))
+        : (pointer.hovered ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.16) : Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.09))
     opacity: primary && pointer.hovered ? 0.88 : 1
 
     Behavior on color {
