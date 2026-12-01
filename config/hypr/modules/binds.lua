@@ -11,6 +11,8 @@ hl.bind(mod .. " + Space", hl.dsp.exec_cmd("launcher toggle"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("wlogout -p layer-shell"))
 hl.bind(mod .. " + L", hl.dsp.exec_cmd("flock -n /tmp/qylock.lock qylock-lock"))
 hl.bind(mod .. " + M", hl.dsp.global("notch:settings"))
+hl.bind(mod .. " + Super_L", hl.dsp.global("notch:peek"), { non_consuming = true })
+hl.bind("Super_L", hl.dsp.global("notch:unpeek"), { release = true, ignore_mods = true, non_consuming = true })
 
 -- Tools
 hl.bind(mod .. " + R", hl.dsp.exec_cmd("wallpaper-ui"))

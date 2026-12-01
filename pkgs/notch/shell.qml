@@ -17,6 +17,42 @@ ShellRoot {
         }
     }
 
+    property bool docked: false
+
+    Variants {
+        model: Quickshell.screens
+
+        Dock {
+            required property var modelData
+            screen: modelData
+            open: root.docked
+        }
+    }
+
+    Timer {
+        id: hold
+        interval: 1000
+        onTriggered: root.docked = true
+    }
+
+    GlobalShortcut {
+        appid: "notch"
+        name: "peek"
+        onPressed: hold.restart()
+        onReleased: root.undock()
+    }
+
+    GlobalShortcut {
+        appid: "notch"
+        name: "unpeek"
+        onPressed: root.undock()
+    }
+
+    function undock() {
+        hold.stop();
+        root.docked = false;
+    }
+
     // Outside control — keybinds and scripts: `ipc call notch show notifications`.
     IpcHandler {
         target: "notch"
