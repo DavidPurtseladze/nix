@@ -20,10 +20,18 @@ with lib; let
   # short-circuits the picker before it is ever constructed.
   flameshot-monitor = pkgs.writeShellApplication {
     name = "flameshot-monitor";
-    runtimeInputs = [config.services.flameshot.package pkgs.hyprland pkgs.jq];
+    runtimeInputs = [config.services.flameshot.package pkgs.hyprland pkgs.jq pkgs.coreutils pkgs.systemd];
     text = ''
       monitors=$(hyprctl -j monitors)
       cursor=$(hyprctl -j cursorpos)
+
+      layout=$(jq -c '[.[] | {name, x, y, width, height, scale, transform}]' <<<"$monitors" | sha256sum | cut -d' ' -f1)
+      stamp="''${XDG_RUNTIME_DIR:-/tmp}/flameshot-layout"
+      if [ "$(cat "$stamp" 2>/dev/null)" != "$layout" ]; then
+        systemctl --user restart flameshot.service
+        sleep 0.5
+        printf '%s' "$layout" > "$stamp"
+      fi
 
       # -n indexes QGuiApplication::screens(), which Qt fills in wl_output
       # registry order - the same order Hyprland lists its monitors in. So
@@ -95,6 +103,15 @@ in {
 
   config = mkIf cfg.enable {
     home.packages = [flameshot-monitor];
+
+    xdg.desktopEntries."org.flameshot.Flameshot" = {
+      name = "Flameshot";
+      genericName = "Screenshot tool";
+      icon = "org.flameshot.Flameshot";
+      exec = ''sh -c "sleep 0.4; exec flameshot-monitor"'';
+      terminal = false;
+      categories = ["Graphics" "Utility"];
+    };
 
     systemd.user.tmpfiles.rules = [
       "d ${cfg.savePath} 0755 - - -"

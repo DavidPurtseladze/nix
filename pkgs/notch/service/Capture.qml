@@ -7,7 +7,7 @@ Singleton {
     readonly property string icon: "󰹑"
 
     function region() {
-        Quickshell.execDetached(["flameshot-monitor"]);
+        Quickshell.execDetached(["sh", "-c", "sleep 0.4; exec flameshot-monitor"]);
     }
 
     function screen() {

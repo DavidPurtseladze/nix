@@ -17,7 +17,7 @@ Singleton {
     readonly property list<string> themePrefixes: ["theme", "color", "colors"]
     readonly property list<string> clipboardPrefixes: ["clip", "clipboard"]
     readonly property list<string> terminal: ["kitty"]
-    readonly property list<string> alwaysNewApps: ["^kitty$", "^foot$", "^Alacritty$", "^org.wezfurlong.wezterm$"]
+    readonly property list<string> alwaysNewApps: ["^kitty$", "^foot$", "^Alacritty$", "^org.wezfurlong.wezterm$", "^org.flameshot.Flameshot$"]
 
     readonly property var actions: [
         {

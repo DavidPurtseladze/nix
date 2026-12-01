@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import "../theme"
+import "../state"
+import "../service"
 
 Item {
     id: strip
@@ -64,12 +66,13 @@ Item {
                 TapHandler {
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
-                    onTapped: eventPoint => {
-                        if (point.pressedButtons === Qt.RightButton
-                                || cell.modelData.onlyMenu)
+                    onTapped: (eventPoint, button) => {
+                        if (button === Qt.RightButton || cell.modelData.onlyMenu) {
                             cell.modelData.display(cell, cell.width / 2, cell.height);
-                        else
-                            cell.modelData.activate();
+                        } else {
+                            Shell.clear();
+                            Tray.activate(cell.modelData);
+                        }
                     }
                 }
             }

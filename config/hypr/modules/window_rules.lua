@@ -37,10 +37,8 @@ hl.window_rule({
 
 hl.window_rule({
 	name = "flameshot-overlay",
-	match = { class = "^(flameshot)$" },
-	float = true,
-	move = "0 0",
-	pin = true,
+	match = { title = "^(flameshot)$" },
+	fullscreen = true,
 	opacity = "1.0 1.0 1.0",
 	no_blur = true,
 	rounding = 0,
