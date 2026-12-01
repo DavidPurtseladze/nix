@@ -10,6 +10,8 @@
   # Off: xsessions/ is empty, so this only ever pulled in LightDM.
   services.xserver.enable = false;
 
+  hardware.graphics.package = pkgs.stable.mesa;
+
   services.xserver.xkb = {
     layout = "us";
     variant = "";
