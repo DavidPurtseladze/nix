@@ -14,6 +14,7 @@
         sed -e 's|^dbus-user none$|dbus-user filter\ndbus-user.own org.qbittorrent.qBittorrent\ndbus-user.talk org.kde.StatusNotifierWatcher\ndbus-user.talk org.freedesktop.Notifications|' \
           ${pkgs.firejail}/etc/firejail/qbittorrent.profile > $out
       '';
+      extraArgs = ["--env=PATH=${pkgs.python3}/bin:/run/current-system/sw/bin"];
     };
   };
 
